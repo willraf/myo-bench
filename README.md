@@ -1,4 +1,4 @@
-# MyoFMBench
+# MyoBench
 
 A benchmark for sEMG foundation models: three pretrained models (PhysioWave,
 TinyMyo, NeuroRVQ), five downstream tasks, four datasets, intra-session and
@@ -8,8 +8,8 @@ pretraining.
 ## Quick start
 ```bash
 
-python -m venv myo-fm-bench
-source myo-fm-bench/bin/activate
+python -m venv myo-bench
+source myo-bench/bin/activate
 
 pip install --upgrade pip
 pip install -r requirements.txt
@@ -30,8 +30,8 @@ pip install -r requirements.txt
 or using conda:
 
 ```bash
-conda create --name myo-fm-bench python==3.12
-conda activate myo-fm-bench
+conda create --name myo-bench python==3.12
+conda activate myo-bench
 pip install -r requirements.txt
 ```
 
@@ -99,7 +99,7 @@ python -m torch.distributed.run   --nproc_per_node=4 -m scripts.main +experiment
 Replace `gesture_classification` with the config for the task you want to run.
 
 ## Releases
-- v1.0.0: MyoFMBench (full benchmark)
+- v1.0.0: MyoBench (full benchmark)
 - v0.1.0: Workshop version
 
 ## License & Acknowledgments
