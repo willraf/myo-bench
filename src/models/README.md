@@ -50,15 +50,7 @@ tokens = fm(x)      # x: (B, C, T)  →  tokens: (B, C', N, D)
 
 If your model collapses channels, a `(B, N, D)` output is also accepted and treated as `C' = 1`. All other output shapes fail.
 
-Shapes for the three included models on an 8-channel dataset (EPN-612):
-
-| Model | Input `(B, C, T)` | Output `(B, C', N, D)` |
-|---|---|---|
-| TinyMyo | `(B, 8, 2000)` | `(B, 8, 100, 192)` |
-| PhysioWave | `(B, 8, 2000)` | `(B, 8, 31, 1024)` |
-| NeuroRVQ | `(B, 8, 1000)` | `(B, 8, 5, 800)` |
-
-The forward pass must accept the exact window length and channel count of every dataset, because the head is built from a dummy input of that size. Return embeddings only. The pretraining decoder, classification heads and masking logic should not run in `forward`, and the model should not apply any final prediction head.
+Return embeddings only. The pretraining decoder, classification heads and masking logic should not run in `forward`, and the model should not apply any final prediction head.
 
 ### Loading pretrained weights
 
@@ -71,7 +63,6 @@ The method must load the released checkpoint into the model. Details:
 
 - It is called once, right after construction, with `path = cfg.model.fm.checkpoint`, and **only when the run uses pretrained weights**. In from-scratch runs it is never called, so the constructor must leave the model with a sensible random initialisation.
 - If the checkpoint file does not exist the run stops with `FileNotFoundError`.
-- Existing models use `load_state_dict(..., strict=False)`, which silently ignores any mismatch. We recommend logging `missing_keys` and `unexpected_keys` in your implementation, so you can tell if the weights actually loaded.
 - Handle any format quirks of the release (key prefixes such as `model.`, `.safetensors` or `torch.load` files, nested `model_state_dict`) inside this method.
 
 ### Constructor and config
